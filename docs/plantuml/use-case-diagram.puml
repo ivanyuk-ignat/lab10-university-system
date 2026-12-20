@@ -1,0 +1,30 @@
+@startuml
+title Диаграмма прецедентов — Университетская информационная система
+left to right direction
+
+actor "Оператор университета" as Operator
+
+rectangle "Университетская информационная система" {
+  usecase "UC01: Зарегистрировать сотрудника" as UC01
+  usecase "UC02: Добавить факультет" as UC02
+  usecase "UC03: Назначить декана факультета" as UC03
+  usecase "UC04: Добавить кафедру" as UC04
+  usecase "UC05: Прикрепить научного сотрудника к кафедре" as UC05
+  usecase "UC06: Создать учебный курс" as UC06
+  usecase "UC07: Назначить курс преподавателю" as UC07
+  usecase "UC08: Создать научный проект" as UC08
+  usecase "UC09: Записать научного сотрудника в проект" as UC09
+  usecase "UC10: Просмотреть сводку по университету" as UC10
+}
+
+Operator --> UC01
+Operator --> UC02
+Operator --> UC03
+Operator --> UC04
+Operator --> UC05
+Operator --> UC06
+Operator --> UC07
+Operator --> UC08
+Operator --> UC09
+Operator --> UC10
+@enduml

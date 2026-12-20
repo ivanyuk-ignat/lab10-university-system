@@ -1,0 +1,94 @@
+@startuml
+title Диаграмма классов — Университетская информационная система
+
+abstract class Employee {
+  - ssNo : int
+  - name : String
+  - email : String
+  - {static} counter : int
+  + getSsNo() : int
+  + getName() : String
+  + getEmail() : String
+  + {static} getCounter() : int
+  + {abstract} getRole() : String
+}
+
+class AdministrativeEmployee {
+  + getRole() : String
+}
+
+class ResearchAssociate {
+  - fieldOfStudy : String
+  + getFieldOfStudy() : String
+  + addInstitute(institute : Institute) : boolean
+  + getInstitutes() : List<Institute>
+  + getParticipations() : List<Participation>
+}
+
+class Lecturer {
+  + assignCourse(course : Course) : boolean
+  + removeCourse(course : Course) : boolean
+  + getCourses() : List<Course>
+}
+
+class University {
+  - name : String
+  + getNumberOfEmployees() : int
+  + registerEmployee(employee : Employee) : void
+  + addFaculty(faculty : Faculty) : void
+  + assignDean(facultyName : String, employeeSsNo : int) : void
+  + addInstitute(facultyName : String, institute : Institute) : void
+  + attachResearcherToInstitute(ssNo : int, facultyName : String, instituteName : String) : void
+  + createCourse(course : Course) : void
+  + assignCourseToLecturer(courseId : int, lecturerSsNo : int) : boolean
+  + createProject(project : Project) : void
+  + enrollInProject(projectName : String, associateSsNo : int, hours : int) : Participation
+  + buildSummary() : String
+}
+
+class Faculty {
+  - name : String
+  + setDean(dean : Employee) : void
+  + addInstitute(institute : Institute) : boolean
+  + findInstituteByName(name : String) : Institute
+}
+
+class Institute {
+  - name : String
+  - address : String
+}
+
+class Course {
+  - id : int
+  - name : String
+  - hours : float
+}
+
+class Project {
+  - name : String
+  - start : LocalDate
+  - end : LocalDate
+  + addParticipant(associate : ResearchAssociate, hours : int) : Participation
+}
+
+class Participation {
+  - hours : int
+}
+
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+
+University "1" *-- "0..*" Faculty
+Faculty "1" *-- "0..*" Institute
+Faculty "0..1" --> "1" Employee : +dean
+
+University "1" o-- "0..*" Employee
+University "1" o-- "0..*" Course
+University "1" o-- "0..*" Project
+
+ResearchAssociate "1..*" -- "1..*" Institute
+Lecturer "1..*" -- "1..*" Course : teaches >
+(ResearchAssociate, Project) .. Participation
+ResearchAssociate "1..*" -- "0..*" Project
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title Диаграмма активностей — UC07: Назначить курс преподавателю
+
+start
+:Ввести ID курса и ssNo преподавателя;
+:Вызвать university.assignCourseToLecturer(courseId, lecturerSsNo);
+:Найти курс по ID;
+if (Курс найден?) then (да)
+  :Найти сотрудника по ssNo;
+  if (Найден и это Lecturer?) then (да)
+    :Вызвать lecturer.assignCourse(course);
+    if (Курс ещё не был назначен?) then (да)
+      :Добавить курс в список преподавателя;
+      :Вывести «Курс успешно назначен»;
+    else (нет)
+      :Вывести «Курс уже назначен преподавателю»;
+    endif
+  else (нет)
+    :Выбросить IllegalArgumentException;
+    :Вывести сообщение об ошибке;
+  endif
+else (нет)
+  :Выбросить IllegalArgumentException;
+  :Вывести сообщение об ошибке;
+endif
+stop
+@enduml

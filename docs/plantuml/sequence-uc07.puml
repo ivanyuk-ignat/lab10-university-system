@@ -1,0 +1,29 @@
+@startuml
+title Диаграмма последовательностей — UC07: Назначить курс преподавателю
+
+actor "Оператор" as Operator
+participant "main:Main" as Main
+participant "university:University" as Uni
+participant "lecturer:Lecturer" as Lec
+
+Operator -> Main : выбор команды 7 (courseId, lecturerSsNo)
+Main -> Uni : assignCourseToLecturer(courseId, lecturerSsNo)
+activate Uni
+
+Uni -> Uni : findCourseById(courseId)
+Uni -> Uni : findEmployeeBySsNo(lecturerSsNo)
+
+alt Курс и преподаватель найдены
+  Uni -> Lec : assignCourse(course)
+  activate Lec
+  Lec --> Uni : boolean (true / false)
+  deactivate Lec
+  Uni --> Main : результат назначения
+  Main --> Operator : сообщение об успехе или дубликате
+else Курс или преподаватель не найден
+  Uni --> Main : IllegalArgumentException
+  Main --> Operator : сообщение об ошибке
+end
+
+deactivate Uni
+@enduml
